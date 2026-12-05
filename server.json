@@ -3,7 +3,7 @@
   "name": "ai.oceantoken/mcp",
   "title": "OceanToken",
   "description": "Every leading AI model in one account: find and price models, make images, video, speech and text.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "websiteUrl": "https://oceantoken.ai",
   "repository": {
     "url": "https://github.com/OceanTokenAI/oceantoken-plugins-clean",
