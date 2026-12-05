@@ -8,7 +8,7 @@
     "email": "support@oceantoken.ai"
   },
   "homepage": "https://oceantoken.ai",
-  "repository": "https://github.com/OceanTokenAI/oceantoken-plugins",
+  "repository": "https://github.com/OceanTokenAI/oceantoken-plugins-clean",
   "license": "MIT",
   "logo": "assets/logo.png",
   "keywords": [

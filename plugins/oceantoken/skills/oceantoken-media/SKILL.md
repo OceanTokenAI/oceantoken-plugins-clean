@@ -30,7 +30,7 @@ openclaw mcp set oceantoken '{"url":"https://mcp.oceantoken.ai/mcp","transport":
 openclaw mcp login oceantoken
 ```
 
-For other hosts see https://github.com/OceanTokenAI/oceantoken-plugins#install.
+For other hosts see https://github.com/OceanTokenAI/oceantoken-plugins-clean#install.
 
 ## 1. Settle the brief
 
