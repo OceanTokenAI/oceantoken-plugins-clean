@@ -6,7 +6,7 @@ import path from "node:path";
 // `provider_specific_fields` on a content block (gateways before 2026-10-31 wrote it as
 // null on every tool call), and Anthropic refuses such a history once the chat continues
 // on the user's own plan: "tool_use.provider_specific_fields: Extra inputs are not
-// permitted" (board 2026-10-30). `unuse claude-code` takes the field out of every chat,
+// permitted". `unuse claude-code` takes the field out of every chat,
 // after copying each chat it changes to a backup folder.
 //
 // Transcripts run to hundreds of megabytes, so they are handled as bytes and only the

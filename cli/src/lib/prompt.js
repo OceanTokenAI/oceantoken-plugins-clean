@@ -7,10 +7,15 @@ export function promptHidden(question, { input = process.stdin, output = process
     rl._writeToOutput = (text) => {
       if (text.startsWith(question)) output.write(question);
     };
-    rl.question(question, (answer) => {
-      rl.close();
+    // Ctrl+C or Ctrl+D closes the prompt without an answer: that is "no key", not a crash.
+    let answered = "";
+    rl.on("close", () => {
       output.write("\n");
-      resolve(answer);
+      resolve(answered);
+    });
+    rl.question(question, (answer) => {
+      answered = answer;
+      rl.close();
     });
   });
 }
@@ -19,9 +24,11 @@ export function promptHidden(question, { input = process.stdin, output = process
 export function promptYesNo(question, { input = process.stdin, output = process.stdout } = {}) {
   return new Promise((resolve) => {
     const rl = readline.createInterface({ input, output, terminal: true });
+    let yes = false;
+    rl.on("close", () => resolve(yes));
     rl.question(`${question} [y/N] `, (answer) => {
+      yes = /^\s*y(es)?\s*$/i.test(answer);
       rl.close();
-      resolve(/^\s*y(es)?\s*$/i.test(answer));
     });
   });
 }

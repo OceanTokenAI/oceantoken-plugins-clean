@@ -5,7 +5,7 @@ import { test } from "node:test";
 import { cleanChats, cleanTranscript } from "../src/lib/claude-chats.js";
 import { KEY, cli, exists, filesUnder, read, readJson, tempHome } from "./helpers.js";
 
-// Board 2026-10-30: a chat that ran on OceanToken failed once it went back to the Claude
+// A chat that ran on OceanToken failed once it went back to the Claude
 // plan ("tool_use.provider_specific_fields: Extra inputs are not permitted").
 const line = (entry) => JSON.stringify(entry);
 const toolUse = (id, extra = {}) => ({ type: "tool_use", id, name: "Bash", input: { command: "ls" }, ...extra });
