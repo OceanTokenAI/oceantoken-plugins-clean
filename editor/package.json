@@ -1,0 +1,43 @@
+{
+  "name": "oceantoken-switch",
+  "displayName": "OceanToken Switch",
+  "description": "Switch Codex and Claude Code between your own plan and OceanToken with one click. Switch back any time.",
+  "version": "0.1.0",
+  "publisher": "oceantoken",
+  "private": true,
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "homepage": "https://oceantoken.ai",
+  "repository": { "type": "git", "url": "https://github.com/OceanTokenAI/oceantoken-plugins-clean.git", "directory": "editor" },
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["AI", "Other"],
+  "keywords": ["codex", "claude code", "oceantoken", "provider", "switch"],
+  "extensionKind": ["ui", "workspace"],
+  "main": "./src/extension.cjs",
+  "activationEvents": ["onStartupFinished", "onUri"],
+  "capabilities": { "untrustedWorkspaces": { "supported": true }, "virtualWorkspaces": true },
+  "contributes": {
+    "commands": [
+      { "command": "oceantoken.menu", "title": "Switch agent", "category": "OceanToken" },
+      { "command": "oceantoken.open", "title": "Open panel", "category": "OceanToken" },
+      { "command": "oceantoken.refresh", "title": "Refresh status and balance", "category": "OceanToken" }
+    ],
+    "viewsContainers": { "activitybar": [{ "id": "oceantoken", "title": "OceanToken", "icon": "media/panel.svg" }] },
+    "views": { "oceantoken": [{ "type": "webview", "id": "oceantoken.panel", "name": "Switch" }] },
+    "configuration": {
+      "title": "OceanToken",
+      "properties": {
+        "oceantoken.apiBase": {
+          "type": "string",
+          "default": "https://api.oceantoken.ai",
+          "scope": "application",
+          "description": "OceanToken API address. User setting only: a project cannot change it, because your key is sent there."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.cjs",
+    "vendor": "node scripts/vendor.mjs"
+  }
+}

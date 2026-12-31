@@ -1,7 +1,7 @@
 import { readState, stateFile, writeState } from "./state.js";
 
 // The key `use` was given, kept per agent in the CLI's owner-only state file, so switching
-// back to OceanToken after `unuse` needs no key pasted (board 2026-10-30: people switch
+// back to OceanToken after `unuse` needs no key pasted (people switch
 // between their own plan and OceanToken often). `unuse --forget-key` removes it, and a
 // kept key OceanToken rejects is dropped so the next `use` asks for a new one.
 

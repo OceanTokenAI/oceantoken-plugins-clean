@@ -3,7 +3,7 @@ import { exists, readIfExists } from "../lib/fsutil.js";
 import { codexBlock, removeBlock, upsertCodexBlock } from "../lib/blocks.js";
 import { requireCli, signIn } from "./common.js";
 import { codexUnuse, codexUse } from "./codex-use.js";
-import { codexProviderKey } from "../lib/provider.js";
+import { codexHasOceanTokenProvider, codexProviderKey } from "../lib/provider.js";
 
 const codexHome = (ctx) => ctx.env.CODEX_HOME || ctx.path(".codex");
 const configFile = (ctx) => `${codexHome(ctx)}/config.toml`;
@@ -63,6 +63,10 @@ export default {
     if (/^\s*model_provider\s*=\s*"oceantoken"/m.test(text)) {
       return { oceantoken: true, detail: (/^\s*model\s*=\s*"([^"]+)"/m.exec(text) || [])[1] || "OceanToken" };
     }
-    return { oceantoken: false, detail: "its own sign-in (your ChatGPT plan)" };
+    const switchable = codexHasOceanTokenProvider(text) ? "; OceanToken stays one switch away (use codex, or codex -p oceantoken in a terminal)" : "";
+    // Only a top-level model_provider counts: one inside a [profiles.*] table is not in force.
+    const own = (/^\s*model_provider\s*=\s*["']([^"']+)["']/m.exec(text.split(/^\s*\[/m)[0]) || [])[1];
+    if (own && own !== "openai") return { oceantoken: false, detail: `another provider (${own} in config.toml)${switchable}` };
+    return { oceantoken: false, detail: `its own sign-in (your ChatGPT plan)${switchable}` };
   },
 };

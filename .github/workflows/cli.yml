@@ -6,9 +6,9 @@ on:
   # to it used to start both (2026-10-30).
   push:
     branches: [main]
-    paths: ["cli/**", "plugins/oceantoken/skills/**", "plugins/oceantoken/README.md", "README.md", "INSTALL.md", "GEMINI.md", ".github/workflows/cli.yml"]
+    paths: ["cli/**", "editor/**", "plugins/oceantoken/skills/**", "plugins/oceantoken/README.md", "README.md", "INSTALL.md", "GEMINI.md", ".github/workflows/cli.yml"]
   pull_request:
-    paths: ["cli/**", "plugins/oceantoken/skills/**", "plugins/oceantoken/README.md", "README.md", "INSTALL.md", "GEMINI.md", ".github/workflows/cli.yml"]
+    paths: ["cli/**", "editor/**", "plugins/oceantoken/skills/**", "plugins/oceantoken/README.md", "README.md", "INSTALL.md", "GEMINI.md", ".github/workflows/cli.yml"]
 
 permissions:
   contents: read
@@ -40,5 +40,9 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm test
+      - name: Editor extension
+        if: matrix.node != '18.17'
+        run: npm test
+        working-directory: editor
       - name: Package contents
         run: npm pack --dry-run
